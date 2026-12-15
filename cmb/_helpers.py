@@ -9,12 +9,16 @@
 
 import logging
 import os
-from typing import Any
+from collections.abc import Sequence
+from typing import TYPE_CHECKING, Any
 
 import nibabel as nib
 import numpy as np
 from nibabel import Nifti1Image
 from numpy.typing import DTypeLike, NDArray
+
+if TYPE_CHECKING:
+    from ants.core.ants_image import ANTsImage
 
 logger = logging.getLogger(__name__)
 
@@ -33,7 +37,7 @@ __all__ = [
 ]
 
 
-def convert_to_ants_image(vol: NDArray, normalize: bool):
+def convert_to_ants_image(vol: NDArray, normalize: bool) -> "ANTsImage":
     """Convert a 3D numpy array to an ANTs image.
 
     Note that the created ANTs image will not have any spatial information
@@ -184,7 +188,9 @@ def save_nifti_from_3darray(
 
 
 def set_nnunet_paths(
-    raw_data_base_dir=None, preprocessed_dir=None, results_folder=None
+    raw_data_base_dir: str | None = None,
+    preprocessed_dir: str | None = None,
+    results_folder: str | None = None,
 ) -> None:
     """Set nnU-Net environment variables.
 
@@ -241,7 +247,7 @@ def change_labels(
     return new_vol
 
 
-def rotation(angles, rr):
+def rotation(angles: Sequence[float], rr: NDArray[np.floating]) -> NDArray[np.floating]:
     """Rotate points rr around x-axis angles[0], y-axis angles[1] and z-axis angles[2].
 
     Rotation happens around the center of the points rr.
@@ -269,17 +275,24 @@ def rotation(angles, rr):
     return rr_n
 
 
-def translation(r_0, rr):
+def translation(
+    r_0: NDArray[np.floating], rr: NDArray[np.floating]
+) -> NDArray[np.floating]:
     """Translate points rr by r_0."""
     return rr + r_0
 
 
-def scale(c, rr):
+def scale(c: float, rr: NDArray[np.floating]) -> NDArray[np.floating]:
     """Scale points rr by c."""
     return c * rr
 
 
-def affine_transform(c, r_0, angles, rr):
+def affine_transform(
+    c: float,
+    r_0: NDArray[np.floating],
+    angles: Sequence[float],
+    rr: NDArray[np.floating],
+) -> NDArray[np.floating]:
     """Perform an affine transformation by rotation, translation and scaling."""
     rr = rotation(angles, rr)
     rr = translation(r_0, rr)
@@ -287,7 +300,9 @@ def affine_transform(c, r_0, angles, rr):
     return rr
 
 
-def find_connected_regions(vol, print_progress=True):
+def find_connected_regions(
+    vol: NDArray[np.integer], print_progress: bool = True
+) -> dict[Any, list[list[tuple[Any, ...]]]]:
     """Find connected regions in vol labeled by integers except for 0."""
     delta = np.array(
         [
