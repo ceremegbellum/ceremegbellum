@@ -1,8 +1,6 @@
 API reference
 =============
 
-The package is under active development, and API changes are possible.
-
 Pipeline
 --------
 

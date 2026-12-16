@@ -7,7 +7,7 @@
 
 CMB is a Python package for fitting a high-resolution cerebellar atlas to standard MRI (ARCUS) and MEG/EEG source space computation including the cerebellum.
 
-Currently under active development: **API changes are possible**. Please report any issues or feature requests on the [GitHub issue tracker](https://github.com/ceremegbellum/ceremegbellum/issues).
+Please report any issues or feature requests on the [GitHub issue tracker](https://github.com/ceremegbellum/ceremegbellum/issues).
 
 For more information about the method, please see:
 
