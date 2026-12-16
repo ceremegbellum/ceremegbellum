@@ -72,6 +72,9 @@ version = {attr = "cmb._version.__version__"}
 # package lives in cmb/ directory, also include any possible submodules
 include = ["cmb", "cmb.*"]
 
+[tool.setuptools.package-data]
+cmb = ["py.typed"]
+
 # Ruff config
 [tool.ruff]
 extend-exclude = [
