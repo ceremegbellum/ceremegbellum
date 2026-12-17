@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: If you use this software, please cite both the software itself, and the paper listed in the preferred-citation field.
+type: software
+title: Cere-MEG-Bellum (CMB)
+abstract: Python package for fitting a high-resolution cerebellar atlas to standard MRI (ARCUS) and computing MEG/EEG source spaces including the cerebellum.
+license: MIT
+authors:
+  - family-names: Samuelsson
+    given-names: John
+  - family-names: Dinh
+    given-names: Christoph
+  - family-names: Taivainen
+    given-names: Teemu
+  - family-names: Motta
+    given-names: Gabriel
+  - family-names: Tan
+    given-names: Jasmine
+  - family-names: Jas
+    given-names: Mainak
+  - family-names: Sundaram
+    given-names: Padma
+  - name: srosorio
+doi: 10.5281/zenodo.25296372
+keywords:
+  - neuroscience
+  - neuroimaging
+  - MEG
+  - EEG
+  - cerebellum
+  - brain
+repository-code: https://github.com/ceremegbellum/ceremegbellum
+url: https://ceremegbellum.readthedocs.io
+preferred-citation:
+  type: article
+  title: A Digital Anatomical Atlas of the Human Cerebellum at Subfolial Resolution
+  authors:
+    - family-names: Samuelsson
+      given-names: John G.
+    - family-names: Schmahmann
+      given-names: Jeremy D.
+    - family-names: Sereno
+      given-names: Martin I.
+    - family-names: Rosen
+      given-names: Bruce
+    - family-names: Hämäläinen
+      given-names: Matti S.
+  year: 2026
+  journal: Human Brain Mapping
+  volume: 47
+  issue: 4
+  start: e70497
+  doi: 10.1002/hbm.70497
+  url: https://doi.org/10.1002/hbm.70497
